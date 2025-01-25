@@ -1,3 +1,5 @@
+This is a wiki page to collect some examples of queries that can be made from the resulting database of `gh-sql`.
+
 # Who merged the most PRs in the previous month?
 
 ```sql
@@ -8,3 +10,11 @@ WHERE te.event= "merged" AND issues.closed_at > date('now', '-1 month')
 GROUP BY users.login
 ORDER BY n_merged DESC;
 ```
+
+# How much time does it take to merge a PR?
+
+TODO
+
+# Who has done the most reviews in the previous month?
+
+TODO
