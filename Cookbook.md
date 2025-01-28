@@ -15,13 +15,31 @@ ORDER BY n_merged DESC;
 
 TODO
 
+# List each pair of User-PR reviewed
+
+Useful as a WITH table, as used below.
+
+```sql
+SELECT issue_timeline, timeline_event_actor, MAX(created_at) AS max_created_at
+FROM timeline_events
+WHERE event = 'reviewed'
+GROUP BY issue_timeline, timeline_event_actor
+ORDER BY max_created_at DESC;
+```
+
 # Who has done the most reviews, month-per-month?
 
 ```sql
-SELECT substr(te.created_at, 0, 8) as created_month, users.login, COUNT(*) AS n_reviewed
-FROM timeline_events AS te
-LEFT JOIN users ON te.timeline_event_actor = users.id
-WHERE te.event = 'reviewed'
-GROUP BY created_month, users.login
-ORDER BY created_month DESC, n_reviewed DESC;
+WITH reviews AS (
+	SELECT issue_timeline, timeline_event_actor, MAX(created_at) AS max_created_at
+	FROM timeline_events
+	WHERE event = 'reviewed'
+	GROUP BY issue_timeline, timeline_event_actor
+	ORDER BY max_created_at DESC
+)
+SELECT substr(reviews.max_created_at, 0, 8) as reviewed_month, users.login, COUNT(*) AS n_reviewed
+FROM reviews
+LEFT JOIN users ON reviews.timeline_event_actor = users.id
+GROUP BY reviewed_month, users.login
+ORDER BY reviewed_month DESC, n_reviewed DESC;
 ```
