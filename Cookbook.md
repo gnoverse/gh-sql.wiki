@@ -17,7 +17,7 @@ TODO
 
 # Who has done the most reviews, month-per-month?
 
-```
+```sql
 SELECT substr(te.created_at, 0, 8) as created_month, users.login, COUNT(*) AS n_reviewed
 FROM timeline_events AS te
 LEFT JOIN users ON te.timeline_event_actor = users.id
