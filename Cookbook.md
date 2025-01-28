@@ -43,3 +43,18 @@ LEFT JOIN users ON reviews.timeline_event_actor = users.id
 GROUP BY reviewed_month, users.login
 ORDER BY reviewed_month DESC, n_reviewed DESC;
 ```
+
+# Who has created more PRs, month-per-month?
+
+```sql
+WITH prs AS (
+	SELECT id, user_prs_created as author_id, created_at
+	FROM pull_requests
+	ORDER BY created_at DESC
+)
+SELECT substr(prs.created_at, 0, 8) as created_month, users.login, COUNT(*) AS n_created
+FROM prs
+LEFT JOIN users ON prs.author_id = users.id
+GROUP BY created_month, users.login
+ORDER BY created_month DESC, n_created DESC;
+```
