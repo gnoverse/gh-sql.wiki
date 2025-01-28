@@ -15,6 +15,13 @@ ORDER BY n_merged DESC;
 
 TODO
 
-# Who has done the most reviews in the previous month?
+# Who has done the most reviews, month-per-month?
 
-TODO
+```
+SELECT substr(te.created_at, 0, 8) as created_month, users.login, COUNT(*) AS n_reviewed
+FROM timeline_events AS te
+LEFT JOIN users ON te.timeline_event_actor = users.id
+WHERE te.event = 'reviewed'
+GROUP BY created_month, users.login
+ORDER BY created_month DESC, n_reviewed DESC;
+```
