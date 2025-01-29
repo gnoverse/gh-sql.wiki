@@ -44,6 +44,22 @@ GROUP BY reviewed_month, users.login
 ORDER BY reviewed_month DESC, n_reviewed DESC;
 ```
 
+# Who merged the most PRs, month-per-month?
+
+```sql
+WITH reviews AS (
+	SELECT issue_timeline, timeline_event_actor, created_at
+	FROM timeline_events
+	WHERE event = 'merged'
+	ORDER BY created_at DESC
+)
+SELECT substr(reviews.created_at, 0, 8) as merged_month, users.login, COUNT(*) AS n_merged
+FROM reviews
+LEFT JOIN users ON reviews.timeline_event_actor = users.id
+GROUP BY merged_month, users.login
+ORDER BY merged_month DESC, n_merged DESC;
+```
+
 # Who has created more PRs, month-per-month?
 
 ```sql
